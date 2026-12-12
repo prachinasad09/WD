@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pink Leopard JavaScript Playground</title>
+
+    <style>
+        /* GENERAL STYLING */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #fce4ec;
+
+            /* Leopard print background */
+            background-image: url(https://t4.ftcdn.net/jpg/20/84/88/05/360_F_2084880536_RlPpnXEwxFRPgUVApWuH16BgStOr63ke.jpg);
+            background-repeat: repeat;
+            background-attachment: fixed;
+
+            color: #754257;
+            padding: 25px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(135deg, #e8a2bd, #f5c6d8);
+            color: #713b50;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 25px;
+            margin-bottom: 25px;
+
+            border: 3px solid #fff0f5;
+            box-shadow: 0 8px 20px #b76e8b55;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 15px;
+            font-style: italic;
+        }
+
+        /* SECTIONS */
+
+        .section {
+            background: rgba(255, 240, 245, 0.95);
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 20px;
+
+            border: 2px solid #e9b4c8;
+
+            box-shadow: 0 5px 15px #b76e8b30;
+
+            transition: 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #b76e8b55;
+        }
+
+        /* HEADINGS */
+
+        h2 {
+            color: #c05b83;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        h2::before {
+            content: "♡ ";
+            color: #e38aaa;
+        }
+
+        /* INPUTS AND SELECT */
+
+        input,
+        select {
+            padding: 12px;
+            margin: 6px 3px;
+
+            border: 1.5px solid #e5a6bd;
+            border-radius: 12px;
+
+            background: #fff9fb;
+            color: #754257;
+
+            font-size: 14px;
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #cf6e96;
+            box-shadow: 0 0 8px #e8a2bd80;
+        }
+
+        /* BUTTONS */
+
+        button {
+            background: linear-gradient(135deg, #e69ab6, #d8789e);
+            color: white;
+
+            border: none;
+            border-radius: 25px;
+
+            padding: 12px 20px;
+            margin: 6px 3px;
+
+            font-size: 14px;
+            font-family: Georgia, serif;
+
+            cursor: pointer;
+
+            box-shadow: 0 4px 8px #c77a9850;
+
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #d8789e, #bd547f);
+            transform: scale(1.05);
+
+            box-shadow: 0 6px 12px #c77a9870;
+        }
+
+        /* OUTPUT BOX */
+
+        .output {
+            background: #fff7fa;
+
+            padding: 15px;
+            margin-top: 14px;
+
+            border-radius: 13px;
+
+            border-left: 5px solid #df91ad;
+
+            color: #805066;
+
+            min-height: 40px;
+
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+
+            box-shadow: inset 0 1px 5px #e8b5c550;
+        }
+
+        /* COUNTER */
+
+        #counter {
+            font-size: 40px;
+            font-weight: bold;
+
+            margin: 15px;
+            color: #d46e98;
+
+            text-shadow: 2px 2px 5px #eab6ca;
+        }
+
+        /* DOM TEXT */
+
+        #demoText {
+            color: #a34e72;
+            margin: 15px 0;
+            font-size: 17px;
+        }
+
+        /* DECORATIVE FOOTER */
+
+        footer {
+            text-align: center;
+            color: #965873;
+
+            padding: 20px;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 12px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+
+            input,
+            select {
+                width: 100%;
+                margin: 6px 0;
+            }
+
+            button {
+                margin: 5px 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>🎀 JavaScript Learning Playground ♡</h1>
+            <p>B.Tech Semester 1 | Web Designing</p>
+            <p>✧ Learn • Practice • Create ✧</p>
+        </header>
+
+        <div class="section">
+            <h2>1. Variables and Data Types</h2>
+            <button id="variableBtn">♡ Show Variables</button>
+            <div class="output" id="variableOutput"></div>
+        </div>
+
+        <div class="section">
+            <h2>2. JavaScript Operators</h2>
+            <input type="number" id="num1" placeholder="First Number">
+            <input type="number" id="num2" placeholder="Second Number">
+            <button id="operatorBtn">Calculate ♡</button>
+            <div class="output" id="operatorOutput"></div>
+        </div>
+
+        <div class="section">
+            <h2>3. Functions</h2>
+            <input type="text" id="studentName" placeholder="Enter Your Name">
+            <button id="functionBtn">Call Function ♡</button>
+            <div class="output" id="functionOutput"></div>
+        </div>
+
+        <div class="section">
+            <h2>4. Conditional Statements</h2>
+            <input type="number" id="marks" placeholder="Enter Marks">
+            <button id="conditionBtn">Check Result ♡</button>
+            <div class="output" id="conditionOutput"></div>
+        </div>
+
+
+        <div class="section">
+            <h2>5. Loops - Factorial Calculator</h2>
+
+            <input type="number" id="loopNumber" placeholder="Enter a number">
+
+            <button id="forBtn">Calculate using For Loop</button>
+
+            <button id="whileBtn">Calculate using While Loop</button>
+
+            <div class="output" id="loopOutput"></div>
+        </div>
+
+        <div class="section">
+            <h2>6. DOM Manipulation</h2>
+            <p id="demoText">
+                Welcome to JavaScript Programming! ♡
+            </p>
+
+            <button id="changeTextBtn">Change Text</button>
+            <button id="changeColorBtn">Change Color</button>
+        </div>
+
+        <div class="section">
+
+            <div class="section">
+
+                <div class="section">
+                    <h2>7. Mini Search Engine ♡</h2>
+
+                    <p>Search anything and discover something new! 🎀</p>
+
+                    <input type="text" id="searchInput" placeholder="Search anything...">
+
+                    <button id="searchBtn">Search ♡</button>
+
+                    <div class="output" id="searchOutput">
+                        Your search results will appear here!
+                    </div>
+
+                    <div id="searchResults"></div>
+                </div>
+
+
+
+                <div class="section">
+                    <div class="section">
+                        <h2>8. Find Day from Date</h2>
+
+                        <input type="number" id="date" placeholder="Enter Date (1-31)">
+                        <input type="number" id="month" placeholder="Enter Month (1-12)">
+                        <input type="number" id="year" placeholder="Enter Year">
+
+                        <button id="findDayBtn">Find Day ♡</button>
+
+                        <div class="output" id="dayOutput"></div>
+                    </div>
+                    <footer>
+                        ♡ Made with love, pink & JavaScript 🎀
+                        <br>
+                        ✧ Keep Learning and Keep Shining ✧
+                    </footer>
+
+                </div>
+
+                <script>
+
+                    let counter = 0;
+
+                    document.getElementById("variableBtn").addEventListener("click", function () {
+
+                        let name = "Sachin";
+                        const age = 28;
+                        var salary = 50000;
+
+                        let marks = 85;
+                        let isStudent = true;
+                        let subjects = ["HTML", "CSS", "JavaScript"];
+
+                        let student = {
+                            name: "Prachi",
+                            age: 19
+                        };
+
+                        document.getElementById("variableOutput").innerHTML =
+                            "Name: " + name +
+                            "\nAge: " + age +
+                            "\nSalary: " + salary +
+                            "\nMarks: " + marks +
+                            "\nIs Student: " + isStudent +
+                            "\nSubjects: " + subjects.join(", ") +
+                            "\nStudent Object: " + JSON.stringify(student) +
+                            "\nData Type: " + typeof marks;
+
+                    });
+
+                    document.getElementById("operatorBtn").addEventListener("click", function () {
+
+                        let a = Number(document.getElementById("num1").value);
+                        let b = Number(document.getElementById("num2").value);
+
+                        if (document.getElementById("num1").value === "" ||
+                            document.getElementById("num2").value === "") {
+
+                            document.getElementById("operatorOutput").textContent =
+                                "Please enter both numbers.";
+
+                            return;
+                        }
+
+                        let result =
+                            "Addition: " + (a + b) +
+                            "\nSubtraction: " + (a - b) +
+                            "\nMultiplication: " + (a * b) +
+                            "\nDivision: " + (b !== 0 ? a / b : "Cannot divide by zero") +
+                            "\nModulus: " + (b !== 0 ? a % b : "Cannot divide by zero") +
+                            "\nGreater Than: " + (a > b) +
+                            "\nEqual To: " + (a === b);
+
+                        document.getElementById("operatorOutput").textContent = result;
+
+                    });
+
+                    function greetStudent(name) {
+                        return "Hello " + name + "! Welcome to JavaScript.";
+                    }
+
+                    document.getElementById("functionBtn").addEventListener("click", function () {
+
+                        let name = document.getElementById("studentName").value;
+
+                        if (name.trim() === "") {
+                            document.getElementById("functionOutput").textContent =
+                                "Please enter your name.";
+                            return;
+                        }
+
+                        document.getElementById("functionOutput").textContent =
+                            greetStudent(name);
+
+                    });
+
+                    document.getElementById("conditionBtn").addEventListener("click", function () {
+
+                        let marksInput = document.getElementById("marks").value;
+                        let marks = Number(marksInput);
+                        let result;
+
+                        if (marksInput === "" || marks < 0 || marks > 100) {
+                            result = "Enter valid marks between 0 and 100.";
+                        } else if (marks >= 90) {
+                            result = "Grade A: Excellent!";
+                        } else if (marks >= 75) {
+                            result = "Grade B: Very Good!";
+                        } else if (marks >= 50) {
+                            result = "Grade C: Good!";
+                        } else if (marks >= 35) {
+                            result = "Grade D: Pass!";
+                        } else {
+                            result = "Fail!";
+                        }
+
+                        document.getElementById("conditionOutput").textContent = result;
+
+                    });
+
+
+                    document.getElementById("forBtn").addEventListener("click", function () {
+
+                        let numInput = document.getElementById("loopNumber").value;
+                        let num = Number(numInput);
+                        let factorial = 1;
+
+                        if (numInput === "" || !Number.isInteger(num) || num < 0 || num > 170) {
+
+                            document.getElementById("loopOutput").textContent =
+                                "Please enter a whole number between 0 and 170.";
+
+                            return;
+                        }
+
+                        for (let i = 1; i <= num; i++) {
+                            factorial = factorial * i;
+                        }
+
+                        document.getElementById("loopOutput").textContent =
+                            "Using For Loop:\nFactorial of " + num + " = " + factorial;
+
+                    });
+
+
+                    document.getElementById("whileBtn").addEventListener("click", function () {
+
+                        let numInput = document.getElementById("loopNumber").value;
+                        let num = Number(numInput);
+                        let factorial = 1;
+                        let i = 1;
+
+                        if (numInput === "" || !Number.isInteger(num) || num < 0 || num > 170) {
+
+                            document.getElementById("loopOutput").textContent =
+                                "Please enter a whole number between 0 and 170.";
+
+                            return;
+                        }
+
+                        while (i <= num) {
+                            factorial = factorial * i;
+                            i++;
+                        }
+
+                        document.getElementById("loopOutput").textContent =
+                            "Using While Loop:\nFactorial of " + num + " = " + factorial;
+
+                    });
+
+                    document.getElementById("changeTextBtn").addEventListener("click", function () {
+
+                        document.getElementById("demoText").textContent =
+                            "JavaScript changed this text using the DOM! ♡";
+
+                    });
+
+                    document.getElementById("changeColorBtn").addEventListener("click", function () {
+
+                        document.getElementById("demoText").style.color = "#d63384";
+                        document.getElementById("demoText").style.fontSize = "24px";
+
+                    });
+
+
+                    document.getElementById("searchBtn").addEventListener("click", searchWikipedia);
+
+                    document.getElementById("searchInput").addEventListener("keydown", function (event) {
+                        if (event.key === "Enter") {
+                            searchWikipedia();
+                        }
+                    });
+
+                    async function searchWikipedia() {
+
+                        let query = document.getElementById("searchInput").value.trim();
+
+                        let output = document.getElementById("searchOutput");
+                        let results = document.getElementById("searchResults");
+
+                        results.replaceChildren();
+
+                        if (query === "") {
+                            output.textContent = "Please enter something to search! ♡";
+                            return;
+                        }
+
+                        output.textContent = "Searching... Please wait! 🎀";
+
+                        try {
+
+                            let url = "https://en.wikipedia.org/w/api.php?" +
+                                new URLSearchParams({
+                                    action: "query",
+                                    list: "search",
+                                    srsearch: query,
+                                    format: "json",
+                                    origin: "*"
+                                });
+
+                            let response = await fetch(url);
+
+                            if (!response.ok) {
+                                throw new Error("Search request failed");
+                            }
+
+                            let data = await response.json();
+
+                            let searchResults = data.query.search;
+
+                            if (searchResults.length === 0) {
+                                output.textContent = "No results found. Try another search!";
+                                return;
+                            }
+
+                            output.textContent =
+                                "Search results for: " + query + " ♡";
+
+                            searchResults.slice(0, 5).forEach(function (item) {
+
+                                let card = document.createElement("div");
+
+                                card.style.background = "#fff7fa";
+                                card.style.padding = "15px";
+                                card.style.margin = "12px 0";
+                                card.style.borderRadius = "12px";
+                                card.style.border = "1px solid #e5a6bd";
+
+                                let heading = document.createElement("h3");
+                                heading.textContent = item.title;
+                                heading.style.color = "#c05b83";
+
+                                let description = document.createElement("p");
+
+                                description.textContent = item.snippet
+                                    .replace(/<[^>]*>/g, "")
+                                    .replace(/&quot;/g, '"')
+                                    .replace(/&amp;/g, "&")
+                                    .replace(/&lt;/g, "<")
+                                    .replace(/&gt;/g, ">");
+
+                                description.style.margin = "10px 0";
+
+                                let link = document.createElement("a");
+
+                                link.textContent = "Read More ♡";
+                                link.href = "https://en.wikipedia.org/?curid=" + item.pageid;
+                                link.target = "_blank";
+                                link.rel = "noopener noreferrer";
+                                link.style.color = "#d46e98";
+
+                                card.appendChild(heading);
+                                card.appendChild(description);
+                                card.appendChild(link);
+
+                                results.appendChild(card);
+
+                            });
+
+                        } catch (error) {
+
+                            output.textContent =
+                                "Unable to load results. Please check your internet connection and try again.";
+
+                            console.error(error);
+
+                        }
+                    }
+
+
+                    document.getElementById("findDayBtn").addEventListener("click", function () {
+
+                        let date = Number(document.getElementById("date").value);
+                        let month = Number(document.getElementById("month").value);
+                        let year = Number(document.getElementById("year").value);
+
+                        let result = "";
+
+                        if (
+                            document.getElementById("date").value === "" ||
+                            document.getElementById("month").value === "" ||
+                            document.getElementById("year").value === ""
+                        ) {
+                            result = "Please enter Date, Month and Year.";
+                        }
+                        else {
+
+                            let selectedDate = new Date(year, month - 1, date);
+
+                            if (
+                                date < 1 ||
+                                month < 1 ||
+                                month > 12 ||
+                                year < 1 ||
+                                selectedDate.getDate() !== date ||
+                                selectedDate.getMonth() !== month - 1 ||
+                                selectedDate.getFullYear() !== year
+                            ) {
+                                result = "Please enter a valid date!";
+                            }
+                            else {
+
+                                let days = [
+                                    "Sunday",
+                                    "Monday",
+                                    "Tuesday",
+                                    "Wednesday",
+                                    "Thursday",
+                                    "Friday",
+                                    "Saturday"
+                                ];
+
+                                result = "The day is: " + days[selectedDate.getDay()] + " ♡";
+                            }
+                        }
+
+                        document.getElementById("dayOutput").textContent = result;
+
+                    });
+
+
+
+
+                </script>
+
+</body>
+
+</html>
